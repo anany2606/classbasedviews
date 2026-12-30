@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+</head>
+<body>
+    <h1>Product Details</h1>
+    <p>Name: {{ ProductDetails.Name }}</p>
+    <p>Color: {{ ProductDetails.Color }}</p>
+    <p>Price: {{ ProductDetails.Price }}</p>
+    <p>Man_date: {{ ProductDetails.Man_date }}</p>
+    <p>Company: {{ ProductDetails.company.Name }}</p>
+
+    <hr>
+    <a href="{% url 'company_details' ProductDetails.company.pk %}">Back to Company Details</a>
+</body>
+</html>
