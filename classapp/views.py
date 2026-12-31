@@ -28,6 +28,17 @@ class CompanyDetails(DetailView):   #to get all the company details
     
     #! Even though we have not rendered any html page to the browser, still html pages will be displayed in the browser, because ListView always defaultly searches for the html page, for example as company_detail and it executes the html page in the browser.
     
-class ProductDetails(DetailView):
+    
+class ProductDetails(ListView):
     model = models.Product
-    context_object_name = 'ProductDetails'
+    context_object_name = 'MyProductDetails'
+    template_name = 'classapp/product_detail.html'
+    
+    def get_queryset(self):
+        c_id = self.kwargs['pk']
+        return models.Product.objects.filter(company_id = c_id)
+    
+    # as soon as we connect 2 tables using th foreign key with the company name, it will assign a primary key field with name company_field
+# class ProductDetails(DetailView):
+#     model = models.Product
+#     context_object_name = 'ProductDetails'
